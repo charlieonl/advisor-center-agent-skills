@@ -31,6 +31,33 @@ Each skill folder contains a `SKILL.md` file plus design-token and rendering (or
 - Access to the Advisor Center MCP server
 - An AI environment that can load skill markdown or plugin packages
 
+## Using the skills with other MCP clients
+
+To use these skills with any skills-capable MCP client:
+1. Copy the skill folders from `skills/` into your client's skills directory.
+2. Add the Advisor Center MCP server endpoint (`https://ac360-mcp.blackrock.com/mcp`) to your client's MCP configuration.
+
+### Example: IBM Bob
+
+1. From your project's root folder, copy the skills into `.bob/skills/`:
+   ```bash
+   mkdir -p .bob/skills
+   cp -r /path/to/advisor-center-agent-skills/skills/* .bob/skills/
+   ```
+2. Add the server to `.bob/mcp.json`:
+   ```json
+   {
+     "mcpServers": {
+       "blackrock-advisor-center": {
+         "type": "http",
+         "url": "https://ac360-mcp.blackrock.com/mcp"
+       }
+     }
+   }
+   ```
+
+Live tool execution still requires an active Advisor Center 360° account and appropriate credentials.
+
 ## Scope and review
 
 This repository contains the Advisor Center skill layer. Output quality and presentation depend on the underlying MCP data and the host AI environment. Users should review generated outputs before use.
